@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TreeForward — One tree came down. Two go back.</title>
+  <meta name="description" content="TreeForward makes it easy for arborists to offer clients a simple way to give back — a QR code on your invoice that lets them donate to plant two native trees for every one removed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #2D5016;
+      --canopy: #4A7C23;
+      --fern: #6B8F3C;
+      --bark: #8B6F47;
+      --cream: #FAF7F0;
+      --warm-white: #FFFDF8;
+      --soil: #3E2C1C;
+      --mist: #E8E4DB;
+      --accent: #C4A54E;
+      --text: #2E2A24;
+      --text-light: #6B645B;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Source Sans 3', -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.7;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ── Grain overlay ── */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      z-index: 9999;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(250, 247, 240, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      color: var(--forest);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--canopy);
+    }
+
+    nav a.nav-cta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--forest);
+      text-decoration: none;
+      padding: 0.5rem 1.25rem;
+      border: 1.5px solid var(--forest);
+      border-radius: 100px;
+      transition: all 0.3s ease;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    nav a.nav-cta:hover {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      background: 
+        radial-gradient(ellipse at 20% 80%, rgba(74, 124, 35, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(196, 165, 78, 0.05) 0%, transparent 50%),
+        var(--cream);
+    }
+
+    .hero-leaf {
+      position: absolute;
+      opacity: 0.06;
+      font-size: 12rem;
+      color: var(--forest);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-leaf.left {
+      top: 15%;
+      left: -2rem;
+      transform: rotate(-25deg);
+      animation: float-left 8s ease-in-out infinite;
+    }
+
+    .hero-leaf.right {
+      bottom: 10%;
+      right: -1rem;
+      transform: rotate(15deg);
+      animation: float-right 9s ease-in-out infinite;
+    }
+
+    @keyframes float-left {
+      0%, 100% { transform: rotate(-25deg) translateY(0); }
+      50% { transform: rotate(-22deg) translateY(-15px); }
+    }
+
+    @keyframes float-right {
+      0%, 100% { transform: rotate(15deg) translateY(0); }
+      50% { transform: rotate(18deg) translateY(-12px); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      background: rgba(45, 80, 22, 0.07);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--forest);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--canopy);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: var(--soil);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.03em;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--canopy);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      color: var(--text-light);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      font-weight: 300;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.6s;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2.25rem;
+      background: var(--forest);
+      color: var(--cream);
+      text-decoration: none;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      transition: all 0.35s ease;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.8s;
+    }
+
+    .hero-cta:hover {
+      background: var(--soil);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(45, 80, 22, 0.2);
+    }
+
+    .hero-cta svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-cta:hover svg {
+      transform: translateX(3px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1s;
+    }
+
+    .hero-scroll span {
+      display: block;
+      width: 1.5px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--forest), transparent);
+      margin: 0 auto;
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 0.8; transform: scaleY(1.2); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Sections shared ── */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--canopy);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--soil);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-intro {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      max-width: 560px;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── How it works ── */
+    .how-it-works {
+      background: var(--warm-white);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 2.75rem;
+      left: calc(16.66% + 1.25rem);
+      right: calc(16.66% + 1.25rem);
+      height: 1.5px;
+      background: linear-gradient(to right, var(--canopy), var(--fern), var(--accent));
+      opacity: 0.25;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-num {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 2px solid var(--canopy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--canopy);
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+
+    .step:hover .step-num {
+      background: var(--canopy);
+      color: var(--cream);
+    }
+
+    .step h3 {
+      font-size: 1.25rem;
+      color: var(--soil);
+      margin-bottom: 0.75rem;
+    }
+
+    .step p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── For arborists / clients ── */
+    .value-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .value-card {
+      padding: 3rem;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .value-card.arborist {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    .value-card.arborist::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .value-card.client {
+      background: var(--warm-white);
+      border: 1.5px solid var(--mist);
+      color: var(--text);
+    }
+
+    .value-card .card-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1.25rem;
+      opacity: 0.6;
+    }
+
+    .value-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .value-card.arborist h3 { color: var(--cream); }
+
+    .value-card p {
+      font-size: 1rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .value-card.arborist p { color: rgba(250, 247, 240, 0.8); }
+    .value-card.client p { color: var(--text-light); }
+
+    /* ── CTA section ── */
+    .cta-section {
+      background: var(--soil);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: 
+        radial-gradient(ellipse at 30% 50%, rgba(74, 124, 35, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 50%, rgba(196, 165, 78, 0.08) 0%, transparent 60%);
+    }
+
+    .cta-section .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      color: var(--cream);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-section p {
+      font-size: 1.1rem;
+      color: rgba(250, 247, 240, 0.65);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      background: var(--canopy);
+      color: var(--cream);
+      text-decoration: none;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.35s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--fern);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(74, 124, 35, 0.3);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      background: transparent;
+      color: var(--cream);
+      text-decoration: none;
+      border-radius: 100px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1.5px solid rgba(250, 247, 240, 0.25);
+      transition: all 0.35s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(250, 247, 240, 0.5);
+      background: rgba(250, 247, 240, 0.05);
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      background: var(--cream);
+      border-top: 1px solid var(--mist);
+    }
+
+    .footer-trust {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      max-width: 520px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .footer-trust a {
+      color: var(--canopy);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-trust a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-contact {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      opacity: 0.6;
+    }
+
+    .footer-contact a {
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    .footer-contact a:hover {
+      color: var(--canopy);
+    }
+
+    /* ── Scroll animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      section { padding: 4rem 1.5rem; }
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        max-width: 360px;
+        margin: 0 auto;
+      }
+
+      .steps::before { display: none; }
+
+      .value-cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .value-card { padding: 2rem; }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav id="nav">
+    <a href="#" class="logo">Tree<span>Forward</span></a>
+    <a href="#get-started" class="nav-cta">Get Started</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-leaf left">🌿</div>
+    <div class="hero-leaf right">🍃</div>
+
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Planting native trees across New Zealand
+    </div>
+
+    <h1>One tree came down.<br><em>Two go back.</em></h1>
+
+    <p class="hero-sub">
+      TreeForward makes it easy for arborists to offer clients a simple way to give back — a QR code on your invoice that lets them donate to plant two native trees for every one removed.
+    </p>
+
+    <a href="#get-started" class="hero-cta">
+      I'm an arborist — tell me more
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+    </a>
+
+    <div class="hero-scroll"><span></span></div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-it-works">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">How it works</p>
+        <h2 class="section-title">Three steps. Thirty seconds.</h2>
+        <p class="section-intro">No app. No sign-up. Just a simple addition to your invoicing workflow.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h3>You remove a tree</h3>
+          <p>Business as usual. You do the job your client needs done.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <h3>You offer the option</h3>
+          <p>A QR code on the invoice. The client scans it and donates directly.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h3>Native trees get planted</h3>
+          <p>Donations go to Trees That Count, who handle the planting across New Zealand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value props -->
+  <section>
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Why it works</p>
+        <h2 class="section-title">Good for everyone</h2>
+      </div>
+
+      <div class="value-cards">
+        <div class="value-card arborist reveal">
+          <p class="card-label">For arborists</p>
+          <h3>Stand out without trying hard</h3>
+          <p>It takes 30 seconds to add a QR code to your invoice. Your clients feel good, you look like the arborist who cares, and native trees go in the ground. No sign-up, no app, no handling money.</p>
+        </div>
+        <div class="value-card client reveal">
+          <p class="card-label">For your clients</p>
+          <h3>Turn a removal into something positive</h3>
+          <p>They needed a tree removed — no guilt in that. But a quick scan of the QR code on their invoice lets them donate directly to plant two native trees through Trees That Count. It's that simple.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="get-started">
+    <div class="container reveal">
+      <h2>Ready to give it a go?</h2>
+      <p>Get started in two minutes. Download the QR code, add it to your invoices, and start offering the option today.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn-primary">
+          Download the invoice insert
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+        </a>
+        <a href="mailto:hello@treeforward.nz" class="btn-secondary">
+          Get in touch
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="footer-trust">
+      All donations go directly to <a href="https://treesthatcount.co.nz" target="_blank" rel="noopener">Trees That Count</a> (Tāne's Tree Trust), a verified New Zealand charity planting native trees across the country.
+    </p>
+    <p class="footer-contact">
+      <a href="mailto:hello@treeforward.nz">hello@treeforward.nz</a>
+    </p>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
