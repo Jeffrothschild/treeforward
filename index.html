@@ -169,7 +169,7 @@
     .cta-section h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); color: var(--cream); margin-bottom: 1rem; letter-spacing: -0.02em; }
     .cta-section p { font-size: 1.1rem; color: rgba(250, 247, 240, 0.65); max-width: 480px; margin: 0 auto 2.5rem; font-weight: 300; line-height: 1.8; }
     .cta-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; background: var(--canopy); color: var(--cream); text-decoration: none; border-radius: 100px; font-weight: 600; font-size: 0.95rem; transition: all 0.35s ease; }
+    .btn-primary { border: none; outline: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; background: var(--canopy); color: var(--cream); text-decoration: none; border-radius: 100px; font-weight: 600; font-size: 0.95rem; transition: all 0.35s ease; }
     .btn-primary:hover { background: var(--fern); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(74, 124, 35, 0.3); }
     .btn-secondary { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; background: transparent; color: var(--cream); text-decoration: none; border-radius: 100px; font-weight: 500; font-size: 0.95rem; border: 1.5px solid rgba(250, 247, 240, 0.25); transition: all 0.35s ease; }
     .btn-secondary:hover { border-color: rgba(250, 247, 240, 0.5); background: rgba(250, 247, 240, 0.05); }
@@ -286,7 +286,7 @@
         <div class="arborist-step reveal" style="cursor:pointer;" onclick="downloadQR()">
           <div class="a-num">01</div>
           <h3>Download the QR code ↓</h3>
-          <p>Grab the QR code from this page. It's a simple image file — PNG, ready to use. <strong style="color:var(--cream)">Click to download.</strong></p>
+          <p>Grab the QR code from this page. It's a simple image file — PNG, ready to use. <span style="color:rgba(250,247,240,0.5); font-size:0.85em;">Click to download.</span></p>
         </div>
         <div class="arborist-step reveal">
           <div class="a-num">02</div>
@@ -296,7 +296,7 @@
         <div class="arborist-step reveal" style="cursor:pointer;" onclick="window.open('https://treesthatcount.co.nz/registries/treeforward/gift','_blank')">
           <div class="a-num">03</div>
           <h3>Your client does the rest ↗</h3>
-          <p>They scan, donate from just $10 per tree directly to Trees That Count, and new native trees get planted. You never touch the money. <strong style="color:var(--cream)">See the donation page.</strong></p>
+          <p>They scan, donate from just $10 per tree directly to Trees That Count, and new native trees get planted. You never touch the money. <span style="color:rgba(250,247,240,0.5); font-size:0.85em;">See the donation page.</span></p>
         </div>
       </div>
       <div class="reveal">
