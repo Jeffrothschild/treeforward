@@ -23,15 +23,8 @@
       --text-light: #6B645B;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Source Sans 3', -apple-system, sans-serif;
@@ -42,7 +35,6 @@
       overflow-x: hidden;
     }
 
-    /* ── Grain overlay ── */
     body::after {
       content: '';
       position: fixed;
@@ -53,7 +45,6 @@
       z-index: 9999;
     }
 
-    /* ── Typography ── */
     h1, h2, h3 {
       font-family: 'DM Serif Display', Georgia, serif;
       font-weight: 400;
@@ -87,9 +78,7 @@
       letter-spacing: -0.02em;
     }
 
-    .logo span {
-      color: var(--canopy);
-    }
+    .logo span { color: var(--canopy); }
 
     nav a.nav-cta {
       font-size: 0.85rem;
@@ -119,7 +108,7 @@
       text-align: center;
       padding: 6rem 2rem 4rem;
       position: relative;
-      background: 
+      background:
         radial-gradient(ellipse at 20% 80%, rgba(74, 124, 35, 0.06) 0%, transparent 50%),
         radial-gradient(ellipse at 80% 20%, rgba(196, 165, 78, 0.05) 0%, transparent 50%),
         var(--cream);
@@ -230,15 +219,8 @@
       box-shadow: 0 8px 30px rgba(45, 80, 22, 0.2);
     }
 
-    .hero-cta svg {
-      width: 18px;
-      height: 18px;
-      transition: transform 0.3s ease;
-    }
-
-    .hero-cta:hover svg {
-      transform: translateX(3px);
-    }
+    .hero-cta svg { width: 18px; height: 18px; transition: transform 0.3s ease; }
+    .hero-cta:hover svg { transform: translateX(3px); }
 
     .hero-scroll {
       position: absolute;
@@ -266,15 +248,9 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ── Sections shared ── */
-    section {
-      padding: 6rem 2rem;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
+    /* ── Sections ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
 
     .section-label {
       font-size: 0.75rem;
@@ -302,9 +278,7 @@
     }
 
     /* ── How it works ── */
-    .how-it-works {
-      background: var(--warm-white);
-    }
+    .how-it-works { background: var(--warm-white); }
 
     .steps {
       display: grid;
@@ -324,10 +298,7 @@
       opacity: 0.25;
     }
 
-    .step {
-      text-align: center;
-      position: relative;
-    }
+    .step { text-align: center; position: relative; }
 
     .step-num {
       width: 3.5rem;
@@ -347,30 +318,12 @@
       transition: all 0.3s ease;
     }
 
-    .step:hover .step-num {
-      background: var(--canopy);
-      color: var(--cream);
-    }
+    .step:hover .step-num { background: var(--canopy); color: var(--cream); }
+    .step h3 { font-size: 1.25rem; color: var(--soil); margin-bottom: 0.75rem; }
+    .step p { font-size: 0.95rem; color: var(--text-light); line-height: 1.7; font-weight: 300; }
 
-    .step h3 {
-      font-size: 1.25rem;
-      color: var(--soil);
-      margin-bottom: 0.75rem;
-    }
-
-    .step p {
-      font-size: 0.95rem;
-      color: var(--text-light);
-      line-height: 1.7;
-      font-weight: 300;
-    }
-
-    /* ── For arborists / clients ── */
-    .value-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-    }
+    /* ── Value cards ── */
+    .value-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
 
     .value-card {
       padding: 3rem;
@@ -380,31 +333,20 @@
       transition: transform 0.3s ease;
     }
 
-    .value-card:hover {
-      transform: translateY(-3px);
-    }
+    .value-card:hover { transform: translateY(-3px); }
 
-    .value-card.arborist {
-      background: var(--forest);
-      color: var(--cream);
-    }
+    .value-card.arborist { background: var(--forest); color: var(--cream); }
 
     .value-card.arborist::before {
       content: '';
       position: absolute;
-      top: -50%;
-      right: -30%;
-      width: 300px;
-      height: 300px;
+      top: -50%; right: -30%;
+      width: 300px; height: 300px;
       background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
       border-radius: 50%;
     }
 
-    .value-card.client {
-      background: var(--warm-white);
-      border: 1.5px solid var(--mist);
-      color: var(--text);
-    }
+    .value-card.client { background: var(--warm-white); border: 1.5px solid var(--mist); color: var(--text); }
 
     .value-card .card-label {
       font-size: 0.7rem;
@@ -415,44 +357,25 @@
       opacity: 0.6;
     }
 
-    .value-card h3 {
-      font-size: 1.6rem;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.01em;
-    }
-
+    .value-card h3 { font-size: 1.6rem; margin-bottom: 1.25rem; letter-spacing: -0.01em; }
     .value-card.arborist h3 { color: var(--cream); }
-
-    .value-card p {
-      font-size: 1rem;
-      line-height: 1.8;
-      font-weight: 300;
-    }
-
+    .value-card p { font-size: 1rem; line-height: 1.8; font-weight: 300; }
     .value-card.arborist p { color: rgba(250, 247, 240, 0.8); }
     .value-card.client p { color: var(--text-light); }
 
     /* ── CTA section ── */
-    .cta-section {
-      background: var(--soil);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
+    .cta-section { background: var(--soil); text-align: center; position: relative; overflow: hidden; }
 
     .cta-section::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: 
+      background:
         radial-gradient(ellipse at 30% 50%, rgba(74, 124, 35, 0.15) 0%, transparent 60%),
         radial-gradient(ellipse at 70% 50%, rgba(196, 165, 78, 0.08) 0%, transparent 60%);
     }
 
-    .cta-section .container {
-      position: relative;
-      z-index: 1;
-    }
+    .cta-section .container { position: relative; z-index: 1; }
 
     .cta-section h2 {
       font-size: clamp(2rem, 4.5vw, 3.2rem);
@@ -470,12 +393,7 @@
       line-height: 1.8;
     }
 
-    .cta-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
+    .cta-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
 
     .btn-primary {
       display: inline-flex;
@@ -534,67 +452,24 @@
       font-weight: 300;
     }
 
-    .footer-trust a {
-      color: var(--canopy);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .footer-trust a:hover {
-      text-decoration: underline;
-    }
-
-    .footer-contact {
-      font-size: 0.85rem;
-      color: var(--text-light);
-      opacity: 0.6;
-    }
-
-    .footer-contact a {
-      color: var(--text-light);
-      text-decoration: none;
-    }
-
-    .footer-contact a:hover {
-      color: var(--canopy);
-    }
+    .footer-trust a { color: var(--canopy); text-decoration: none; font-weight: 500; }
+    .footer-trust a:hover { text-decoration: underline; }
+    .footer-contact { font-size: 0.85rem; color: var(--text-light); opacity: 0.6; }
+    .footer-contact a { color: var(--text-light); text-decoration: none; }
+    .footer-contact a:hover { color: var(--canopy); }
 
     /* ── Scroll animations ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ── Responsive ── */
     @media (max-width: 768px) {
       section { padding: 4rem 1.5rem; }
-
-      .steps {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        max-width: 360px;
-        margin: 0 auto;
-      }
-
+      .steps { grid-template-columns: 1fr; gap: 2rem; max-width: 360px; margin: 0 auto; }
       .steps::before { display: none; }
-
-      .value-cards {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-
+      .value-cards { grid-template-columns: 1fr; gap: 1.5rem; }
       .value-card { padding: 2rem; }
-
-      .cta-buttons {
-        flex-direction: column;
-        align-items: center;
-      }
+      .cta-buttons { flex-direction: column; align-items: center; }
     }
   </style>
 </head>
@@ -686,7 +561,7 @@
   <section class="cta-section" id="get-started">
     <div class="container reveal">
       <h2>Ready to give it a go?</h2>
-      <p>Get started in two minutes. Download the QR code, add it to your invoices, and start offering the option today.</p>
+      <p>Add a QR code to your invoices and start offering clients the option to plant two native trees for every one removed.</p>
       <div class="cta-buttons">
         <a href="https://treesthatcount.co.nz/registries/treeforward" target="_blank" rel="noopener" class="btn-primary">
           Donate — plant native trees
@@ -721,4 +596,16 @@
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
-        if (entry.isInt
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
