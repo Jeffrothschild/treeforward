@@ -211,6 +211,32 @@
     .arborist-step p { font-size: 0.9rem; color: rgba(250,247,240,0.65); font-weight: 300; line-height: 1.7; }
     .arborist-note { display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 1.5rem; background: rgba(196,165,78,0.15); border: 1px solid rgba(196,165,78,0.3); border-radius: 12px; font-size: 0.9rem; color: var(--accent); font-weight: 500; }
     @media (max-width: 768px) { .arborist-steps { grid-template-columns: 1fr; gap: 1.25rem; } }
+
+    /* Story section */
+    .story-section { background: var(--warm-white); }
+    .story-block {
+      max-width: 680px;
+    }
+    .story-block blockquote {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      color: var(--soil);
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .story-block blockquote em {
+      color: var(--canopy);
+      font-style: normal;
+    }
+    .story-byline {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
   </style>
 </head>
 <body>
@@ -233,6 +259,20 @@
     <div class="hero-scroll"><span></span></div>
   </section>
 
+
+
+  <!-- Story -->
+  <section class="story-section">
+    <div class="container">
+      <div class="story-block reveal">
+        <p class="section-label">Why we built this</p>
+        <blockquote>
+          "I watched tree after tree come down on my street and wondered — what if it was easy to put them back? A simple option, right there on the invoice. TreeForward is that option."
+        </blockquote>
+        <p class="story-byline">— Jeff, founder of TreeForward</p>
+      </div>
+    </div>
+  </section>
 
   <!-- For Arborists -->
   <section class="arborist-section" id="for-arborists">
